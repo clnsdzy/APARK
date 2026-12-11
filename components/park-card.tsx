@@ -4,29 +4,34 @@ import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Star, Ticket } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Park } from "@/lib/types";
+import type { Park } from "@/lib/types";
 import { activityIcons, crowdStyles } from "@/lib/icon-map";
 import { cn } from "@/lib/utils";
 
 interface ParkCardProps {
   park: Park;
   priority?: boolean;
+  search?: string;
 }
 
-export function ParkCard({ park, priority }: ParkCardProps) {
+export function ParkCard({ park, priority, search = "" }: ParkCardProps) {
+  const href = `/parks/${park.id}${search ? `?${search}` : ""}`;
+
   return (
     <Link
-      href={`/parks/${park.id}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-md"
+      href={href}
+      prefetch={search ? false : undefined}
+      className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
       <div className="relative h-44 w-full overflow-hidden bg-muted">
         <Image
           src={park.imageUrl}
           alt={park.name}
           fill
-          priority={priority}
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          className="object-cover motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-[cubic-bezier(.23,1,.32,1)] motion-safe:group-hover:scale-[1.03]"
+          sizes="(min-width: 72rem) 22.34rem, (min-width: 64rem) calc((100vw - 5rem) / 3), (min-width: 40rem) calc((100vw - 4rem) / 2), calc(100vw - 2rem)"
         />
         <span
           className={cn(

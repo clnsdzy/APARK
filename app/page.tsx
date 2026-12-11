@@ -1,4 +1,4 @@
-import { Compass, MapPinned } from "lucide-react";
+import { MapPinned } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { ParksExplorer } from "@/components/parks-explorer";
@@ -19,10 +19,6 @@ export default function Home() {
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty">
             Discover outdoor green spaces, recreation centers, and nature trails across
             the Federal Capital Territory.
-          </p>
-          <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Compass className="h-3.5 w-3.5" />
-            Browse by district, activity, crowd level, and family fit.
           </p>
         </div>
 

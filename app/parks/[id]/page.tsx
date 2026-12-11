@@ -1,12 +1,10 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
 import {
   MapPin,
   Clock,
   Star,
   Users,
-  ArrowLeft,
   Navigation,
   CheckCircle2,
   CircleDollarSign,
@@ -15,9 +13,15 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Navbar } from "@/components/navbar";
+import { ParkDetailActions } from "@/components/park-detail-actions";
+import { ParkPhotoGallery } from "@/components/park-photo-gallery";
 import { parks } from "@/lib/data";
+import { parkPhotoGalleries } from "@/lib/park-photos";
 import { cn } from "@/lib/utils";
 import { crowdStyles } from "@/lib/icon-map";
+import { BackToParksLink } from "./back-to-parks-link";
+
+const photoSizes = "(min-width: 56rem) 53rem, (min-width: 40rem) calc(100vw - 3rem), calc(100vw - 2rem)";
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -50,6 +54,7 @@ export default async function ParkDetailPage({
   const park = parks.find((p) => p.id === id);
   if (!park) notFound();
 
+  const gallery = parkPhotoGalleries[park.id];
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${park.coordinates.lat},${park.coordinates.lng}`;
   const mapsEmbedUrl = `https://maps.google.com/maps?q=${park.coordinates.lat},${park.coordinates.lng}&z=15&output=embed`;
 
@@ -58,27 +63,25 @@ export default async function ParkDetailPage({
       <Navbar />
 
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-        {/* Back */}
-        <Link
-          href="/"
-          className="mb-6 flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to all parks
-        </Link>
+        <BackToParksLink />
 
-        {/* Hero image */}
-        <div className="relative mb-8 h-64 w-full overflow-hidden rounded-2xl bg-muted sm:h-80">
-          <Image
-            src={park.imageUrl}
-            alt={park.name}
-            fill
-            className="object-cover"
-            priority
-            sizes="(max-width: 896px) 100vw, 896px"
-          />
-          {/* Rank */}
-          <div className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-sm">
+        <div className="relative mb-8">
+          {gallery ? (
+            <ParkPhotoGallery key={park.id} parkName={park.name} photos={gallery} sizes={photoSizes} />
+          ) : (
+            <div className="relative h-64 overflow-hidden rounded-2xl bg-muted sm:h-80">
+              <Image
+                src={park.imageUrl}
+                alt={park.name}
+                fill
+                className="object-cover"
+                loading="eager"
+                fetchPriority="high"
+                sizes={photoSizes}
+              />
+            </div>
+          )}
+          <div className="pointer-events-none absolute top-4 left-4 flex size-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-sm">
             {park.rank}
           </div>
         </div>
@@ -119,13 +122,15 @@ export default async function ParkDetailPage({
             </div>
           </div>
 
-          {/* Get Directions CTA */}
-          <Button asChild className="shrink-0 rounded-xl">
-            <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
-              <Navigation className="mr-2 h-4 w-4" />
-              Get Directions
-            </a>
-          </Button>
+          <div className="flex flex-col gap-2 sm:w-52 sm:shrink-0">
+            <Button asChild className="h-11 rounded-xl">
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
+                <Navigation aria-hidden="true" />
+                Get Directions
+              </a>
+            </Button>
+            <ParkDetailActions key={park.id} parkId={park.id} parkName={park.name} />
+          </div>
         </div>
 
         <Separator className="mb-8" />

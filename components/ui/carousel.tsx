@@ -77,15 +77,17 @@ function Carousel({
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
+      if (!api || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+
       if (event.key === 'ArrowLeft') {
         event.preventDefault()
-        scrollPrev()
+        api.scrollPrev(true)
       } else if (event.key === 'ArrowRight') {
         event.preventDefault()
-        scrollNext()
+        api.scrollNext(true)
       }
     },
-    [scrollPrev, scrollNext],
+    [api],
   )
 
   React.useEffect(() => {
@@ -100,7 +102,8 @@ function Carousel({
     api.on('select', onSelect)
 
     return () => {
-      api?.off('select', onSelect)
+      api.off('reInit', onSelect)
+      api.off('select', onSelect)
     }
   }, [api, onSelect])
 

@@ -1,0 +1,45 @@
+.apark-map .leaflet-control-zoom a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}
+
+.apark-map .leaflet-control-zoom a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -3px;
+}
+
+.apark-map .leaflet-marker-icon:focus-within {
+  z-index: 1000 !important;
+}
+
+.apark-map-cluster {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.apark-map-cluster span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font: 600 14px/1 var(--font-sans), sans-serif;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+}
+
+.apark-map-cluster:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.apark-map-cluster:active span {
+  filter: brightness(0.88);
+}
